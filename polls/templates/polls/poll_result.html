@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+
+
+<section class="text-gray-600 body-font">
+    <div class="container flex flex-wrap px-5 py-24 mx-auto items-center">
+        <div class="md:w-1/2 md:pr-12 md:py-8 md:border-r md:border-b-0 mb-10 md:mb-0 pb-10 border-b border-gray-200">
+            <h1 class="sm:text-3xl text-2xl font-medium title-font mb-2 text-gray-900">{{ question.question_text }}</h1>
+        </div>
+        <div class="flex flex-col md:w-1/2 md:pl-12">
+            <h2 class="title-font font-semibold text-gray-800 tracking-wider text-sm mb-3">CHOICES</h2>
+            {% if error_message %}
+            <p><strong>{{ error_message }}</strong></p>
+            {% endif %}
+            <nav class="flex flex-wrap list-none -mb-1">
+
+
+                {% for choice in question.choices.all %}
+
+                <div class="mb-3 mx-1">
+
+                    <label for="choice{{ forloop.counter }}" class="flex items-center justify-between p-4 border rounded-lg cursor-pointer
+               bg-white hover:bg-indigo-50 hover:border-indigo-400">
+                        <span class="text-lg font-medium text-gray-800 pr-2">
+                            {{ choice.choice_text }}
+                        </span>
+
+                        <span class="text-sm font-semibold text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
+                            {{ choice.votes }} vote{{ choice.votes|pluralize }}
+                        </span>
+                    </label>
+                </div>
+                {% endfor %}
+
+
+            </nav>
+        </div>
+    </div>
+</section>
+
+{% endblock content %}
